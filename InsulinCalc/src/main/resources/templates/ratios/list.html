@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>ArkoSystem</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="content-wrapper">
+        <div class="container mt-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4>Ratios</h4>
+                </div>
+                <div class="card-body">
+                    <a href="/ratios/new" class="btn btn-success mb-3">+ Add Ratio</a>
+                    <table class="table table-bordered table-striped">
+                        <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Meal Type</th>
+                            <th>Ratio</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="ratio : ${ratios}">
+                            <td th:text="${ratio.id}"></td>
+                            <td th:text="${ratio.mealType}"></td>
+                            <td th:text="${ratio.ratio}"></td>
+                            <td>
+                                <a th:href="@{/ratios/edit/{id}(id=${ratio.id})}" class="btn btn-warning btn-sm">Edit</a>
+                                <a th:href="@{/ratios/delete/{id}(id=${ratio.id})}" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

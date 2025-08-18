@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>ArkoSystem</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="content-wrapper">
+        <div class="container mt-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4>Registers</h4>
+                </div>
+                <div class="card-body">
+                    <a href="/registers/new" class="btn btn-success mb-3">+ Add Register</a>
+                    <table class="table table-bordered table-striped">
+                        <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Ratio</th>
+                            <th>IA</th>
+                            <th>CF</th>
+                            <th>Total Insulin</th>
+                            <th>Foods</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="register : ${registers}">
+                            <td th:text="${register.id}"></td>
+                            <td th:text="${#temporals.format(register.date, 'yyyy-MM-dd HH:mm')}"></td>
+                            <td th:text="${register.ratio.mealType}"></td>
+                            <td th:text="${register.ia}"></td>
+                            <td th:text="${register.cf}"></td>
+                            <td th:text="${register.it}"></td>
+                            <td>
+                                <ul>
+                                    <li th:each="f : ${register.foods}" th:text="${f.name}"></li>
+                                </ul>
+                            </td>
+                            <td>
+                                <a th:href="@{/registers/edit/{id}(id=${register.id})}" class="btn btn-warning btn-sm">Edit</a>
+                                <a th:href="@{/registers/delete/{id}(id=${register.id})}" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

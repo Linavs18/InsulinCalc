@@ -1,10 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>ArkoSystem</title>
 </head>
 <body>
-$END$
+<div layout:fragment="content">
+    <div class="content-wrapper">
+        <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
+            <div class="container-fluid">
+                <div class="header-body">
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12 col-md-12">
+                            <h1 class="text-white">Insulin Calculator Dashboard</h1>
+                            <p class="text-light">Manage Foods, Categories, Ratios, and Registers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="container mt-5">
+            <div class="row">
+                <!-- Foods -->
+                <div class="col-xl-3 col-lg-6">
+                    <div class="card card-stats shadow">
+                        <div class="card-body text-center">
+                            <div class="icon icon-shape bg-success text-white rounded-circle mb-3">
+                                <i class="ni ni-basket"></i>
+                            </div>
+                            <h5 class="card-title text-uppercase text-muted mb-0">Foods</h5>
+                            <a href="/foods" class="btn btn-outline-success btn-sm mt-3">View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="col-xl-3 col-lg-6">
+                    <div class="card card-stats shadow">
+                        <div class="card-body text-center">
+                            <div class="icon icon-shape bg-info text-white rounded-circle mb-3">
+                                <i class="ni ni-bullet-list-67"></i>
+                            </div>
+                            <h5 class="card-title text-uppercase text-muted mb-0">Categories</h5>
+                            <a href="/categories" class="btn btn-outline-info btn-sm mt-3">View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ratios -->
+                <div class="col-xl-3 col-lg-6">
+                    <div class="card card-stats shadow">
+                        <div class="card-body text-center">
+                            <div class="icon icon-shape bg-warning text-white rounded-circle mb-3">
+                                <i class="ni ni-time-alarm"></i>
+                            </div>
+                            <h5 class="card-title text-uppercase text-muted mb-0">Ratios</h5>
+                            <a href="/ratios" class="btn btn-outline-warning btn-sm mt-3">View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registers -->
+                <div class="col-xl-3 col-lg-6">
+                    <div class="card card-stats shadow">
+                        <div class="card-body text-center">
+                            <div class="icon icon-shape bg-danger text-white rounded-circle mb-3">
+                                <i class="ni ni-collection"></i>
+                            </div>
+                            <h5 class="card-title text-uppercase text-muted mb-0">Registers</h5>
+                            <a href="/registers" class="btn btn-outline-danger btn-sm mt-3">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
