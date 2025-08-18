@@ -1,20 +1,23 @@
 package com.example.InsulinCalc.service;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class InsulinCalcService {
 
-    public double calcIA(double choTotal, int ratio) {
-        return choTotal / ratio;
+    public double calculateIa(double totalCho, int ratio) {
+        return totalCho / ratio;
     }
 
-    public double calcFC(double glicemia) {
-        if (glicemia >= 70 && glicemia <= 100) return -1;
-        else if (glicemia >= 140 && glicemia <= 200) return 2;
-        else if (glicemia > 200 && glicemia <= 250) return 3;
-        else if (glicemia > 250) return 4;
+    public double calculateCf(double glycemia) {
+        if (glycemia >= 70 && glycemia <= 100) return -1;
+        else if (glycemia >= 140 && glycemia <= 200) return 2;
+        else if (glycemia > 200 && glycemia <= 250) return 3;
+        else if (glycemia > 250) return 4;
         return 0;
     }
 
-    public double calcTotal(double ia, double fc) {
-        return ia + fc;
+    public double calculateTotal(double ia, double cf) {
+        return ia + cf;
     }
 }

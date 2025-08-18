@@ -5,6 +5,8 @@ import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "register")
@@ -15,7 +17,7 @@ public class Register {
     private Long id;
 
     @Column(name = "date", nullable = false)
-    private Instant date;
+    private LocalDateTime date;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -29,54 +31,40 @@ public class Register {
     private Double ia;
 
     @Column(name = "it", nullable = false)
-    private Double it;
+    private Double totalInsulin;
 
-    public Long getId() {
-        return id;
-    }
+    @ManyToMany
+    @JoinTable(
+            name = "register_food",
+            joinColumns = @JoinColumn(name = "register_id"),
+            inverseJoinColumns = @JoinColumn(name = "food_id")
+    )
+    private List<Food> foods;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    // --- Getters and Setters ---
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public Instant getDate() {
+    public LocalDateTime getDate() {
         return date;
     }
-
-    public void setDate(Instant date) {
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 
-    public Ratio getRatio() {
-        return ratio;
-    }
+    public Ratio getRatio() { return ratio; }
+    public void setRatio(Ratio ratio) { this.ratio = ratio; }
 
-    public void setRatio(Ratio ratio) {
-        this.ratio = ratio;
-    }
+    public Double getFc() { return fc; }
+    public void setFc(Double fc) { this.fc = fc; }
 
-    public Double getFc() {
-        return fc;
-    }
+    public Double getIa() { return ia; }
+    public void setIa(Double ia) { this.ia = ia; }
 
-    public void setFc(Double fc) {
-        this.fc = fc;
-    }
+    public Double getTotalInsulin() { return totalInsulin; }
+    public void setTotalInsulin(Double totalInsulin) { this.totalInsulin = totalInsulin; }
 
-    public Double getIa() {
-        return ia;
-    }
-
-    public void setIa(Double ia) {
-        this.ia = ia;
-    }
-
-    public Double getIt() {
-        return it;
-    }
-
-    public void setIt(Double it) {
-        this.it = it;
-    }
+    public List<Food> getFoods() { return foods; }
+    public void setFoods(List<Food> foods) { this.foods = foods; }
 
 }

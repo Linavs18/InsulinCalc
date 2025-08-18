@@ -43,7 +43,7 @@ public class ControllerFood {
         food.setName(foodDetails.getName());
         food.setPortion(foodDetails.getPortion());
         food.setWeightGrams(foodDetails.getWeightGrams());
-        food.setGramsChos(foodDetails.getGramsChos());
+        food.setGramsCarbs(foodDetails.getGramsCarbs());
         food.setCategory(foodDetails.getCategory());
 
         return foodRepository.save(food);

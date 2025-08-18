@@ -22,7 +22,7 @@ public class Food {
     private Double weightGrams;
 
     @Column(name = "grams_CHOs", nullable = false)
-    private Double gramsChos;
+    private Double gramsCarbs;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -61,13 +61,9 @@ public class Food {
         this.weightGrams = weightGrams;
     }
 
-    public Double getGramsChos() {
-        return gramsChos;
-    }
+    public Double getGramsCarbs() { return gramsCarbs; }
 
-    public void setGramsChos(Double gramsChos) {
-        this.gramsChos = gramsChos;
-    }
+    public void setGramsCarbs(Double gramsCarbs) { this.gramsCarbs = gramsCarbs; }
 
     public Category getCategory() {
         return category;

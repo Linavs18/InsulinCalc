@@ -1,0 +1,9 @@
+#sidenav-main {
+  height: 100vh;       /* toda la altura de la ventana */
+  top: 0;              /* empieza desde arriba */
+}
+
+.bg-login-paciente {
+    background-color: #16007a !important;
+    color: white !important;
+}
