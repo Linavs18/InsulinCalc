@@ -3,55 +3,63 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>ArkoSystem</title>
+    <title>Registers</title>
 </head>
 <body>
 <div layout:fragment="content">
-    <div class="content-wrapper">
-        <div class="container mt-4">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4>Registers</h4>
-                </div>
-                <div class="card-body">
-                    <a href="/registers/new" class="btn btn-success mb-3">+ Add Register</a>
-                    <table class="table table-bordered table-striped">
-                        <thead class="thead-light">
-                        <tr>
-                            <th>ID</th>
-                            <th>Date</th>
-                            <th>Ratio</th>
-                            <th>IA</th>
-                            <th>CF</th>
-                            <th>Total Insulin</th>
-                            <th>Foods</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="register : ${registers}">
-                            <td th:text="${register.id}"></td>
-                            <td th:text="${#temporals.format(register.date, 'yyyy-MM-dd HH:mm')}"></td>
-                            <td th:text="${register.ratio.mealType}"></td>
-                            <td th:text="${register.ia}"></td>
-                            <td th:text="${register.cf}"></td>
-                            <td th:text="${register.it}"></td>
-                            <td>
-                                <ul>
-                                    <li th:each="f : ${register.foods}" th:text="${f.name}"></li>
-                                </ul>
-                            </td>
-                            <td>
-                                <a th:href="@{/registers/edit/{id}(id=${register.id})}" class="btn btn-warning btn-sm">Edit</a>
-                                <a th:href="@{/registers/delete/{id}(id=${register.id})}" class="btn btn-danger btn-sm">Delete</a>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Registers</h2>
+            <a href="/registers/new" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Register
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="thead-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Ratio</th>
+                        <th>IA</th>
+                        <th>FC</th>
+                        <th>Total Insulin</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="register : ${registers}">
+                        <td th:text="${#temporals.format(register.date, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${register.ratio.ratio}"></td>
+                        <td th:text="${register.ia}"></td>
+                        <td th:text="${register.fc}"></td>
+                        <td th:text="${register.totalInsulin}"></td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a th:href="@{/registers/edit/{id}(id=${register.id})}"
+                                   class="btn btn-warning btn-sm">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="javascript:void(0);"
+                                   th:onclick="'confirmDelete(\'registers\', ' + ${register.id} + ')'"
+                                   class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(registers)}">
+                        <td colspan="6" class="text-center text-muted">
+                            No registers found. <a href="/registers/new">Create your first register</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
+
 </div>
 </body>
 </html>

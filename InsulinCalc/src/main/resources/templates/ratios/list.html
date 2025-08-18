@@ -27,7 +27,7 @@
                         <tbody>
                         <tr th:each="ratio : ${ratios}">
                             <td th:text="${ratio.id}"></td>
-                            <td th:text="${ratio.mealType}"></td>
+                            <td th:text="${ratio.foodType}"></td>
                             <td th:text="${ratio.ratio}"></td>
                             <td>
                                 <a th:href="@{/ratios/edit/{id}(id=${ratio.id})}" class="btn btn-warning btn-sm">Edit</a>
